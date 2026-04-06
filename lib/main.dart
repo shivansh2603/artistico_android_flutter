@@ -1,4 +1,4 @@
-import 'package:artistico_android/screens/explore/explore_screen.dart';
+import 'package:artistico_android/widgets/main_navigation.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -17,7 +17,7 @@ class MyApp extends StatelessWidget {
         fontFamily: 'SF Pro Display',
         scaffoldBackgroundColor: const Color(0xFFF9D6DC),
       ),
-      home: const ExploreScreen(), // 👈 your main screen
+      home: const MainNavigation(), // 👈 main navigation with bottom nav
     );
   }
 }

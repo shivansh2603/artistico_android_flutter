@@ -1,39 +1,8 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:artistico_android/widgets/common_widgets.dart';
 
-void main() => runApp(const MyApp());
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(scaffoldBackgroundColor: const Color(0xFFF9D6DC)),
-      home: const ExploreScreen(),
-    );
-  }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-
-class ExploreScreen extends StatefulWidget {
+class ExploreScreen extends StatelessWidget {
   const ExploreScreen({super.key});
-  @override
-  State<ExploreScreen> createState() => _ExploreScreenState();
-}
-
-class _ExploreScreenState extends State<ExploreScreen> {
-  int _selected = 0;
-
-  static const _navItems = [
-    (icon: Icons.explore, label: 'Exploler'),
-    (icon: Icons.people, label: 'Connect'),
-    (icon: Icons.emoji_events, label: 'Challenges'),
-    (icon: Icons.person, label: 'Profile'),
-  ];
-
-  static const double _barH = 64;
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +10,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
       backgroundColor: const Color(0xFFF9D6DC),
       body: Stack(
         children: [
-          // ── Scrollable content ──────────────────────────────────────────
           SafeArea(
             bottom: false,
             child: SingleChildScrollView(
@@ -51,11 +19,20 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const SizedBox(height: 24),
-                  _sectionTitle('Explore', fontSize: 34, bold: true),
+                  const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 20),
+                    child: Text(
+                      'Explore',
+                      style: TextStyle(
+                        fontSize: 34,
+                        fontWeight: FontWeight.w800,
+                        color: Color(0xFF1A0A0F),
+                        letterSpacing: -0.5,
+                      ),
+                    ),
+                  ),
                   const SizedBox(height: 20),
-
-                  // My Followings
-                  _sectionHeader('My Followings'),
+                  SectionHeader(title: 'My Followings'),
                   const SizedBox(height: 12),
                   SizedBox(
                     height: 380,
@@ -81,9 +58,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     ),
                   ),
                   const SizedBox(height: 20),
-
-                  // Still Life
-                  _sectionHeader('Still Life'),
+                  SectionHeader(title: 'Still Life'),
                   const SizedBox(height: 12),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -103,135 +78,15 @@ class _ExploreScreenState extends State<ExploreScreen> {
               ),
             ),
           ),
-
-          // ── Bottom bar ──────────────────────────────────────────────────
-          Positioned(
-            bottom: 30,
-            left: 20,
-            right: 20,
-            child: Row(
-              children: [
-                Expanded(
-                  child: _GlassBox(
-                    height: _barH,
-                    radius: 40,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: List.generate(
-                        _navItems.length,
-                        (i) => _NavTab(
-                          icon: _navItems[i].icon,
-                          label: _navItems[i].label,
-                          isActive: _selected == i,
-                          onTap: () => setState(() => _selected = i),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                _GlassBox(
-                  height: _barH,
-                  width: _barH,
-                  radius: 40,
-                  child: const Icon(
-                    Icons.search,
-                    color: Color(0xFF1A0A0F),
-                    size: 24,
-                  ),
-                ),
-              ],
-            ),
-          ),
         ],
       ),
     );
   }
 
-  Widget _sectionTitle(
-    String text, {
-    double fontSize = 20,
-    bool bold = false,
-  }) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 20),
-    child: Text(
-      text,
-      style: TextStyle(
-        fontSize: fontSize,
-        fontWeight: bold ? FontWeight.w800 : FontWeight.w700,
-        color: const Color(0xFF1A0A0F),
-        letterSpacing: bold ? -0.5 : 0,
-      ),
-    ),
-  );
-
-  Widget _sectionHeader(String text) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 20),
-    child: Row(
-      children: [
-        Text(
-          text,
-          style: const TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w700,
-            color: Color(0xFF1A0A0F),
-          ),
-        ),
-        const Icon(Icons.chevron_right, size: 22, color: Color(0xFF1A0A0F)),
-      ],
-    ),
-  );
-
   Widget _blankCard(double height, Color color) => ClipRRect(
     borderRadius: BorderRadius.circular(16),
     child: Container(height: height, color: color),
   );
-}
-
-// ─── Glass Box ────────────────────────────────────────────────────────────────
-
-class _GlassBox extends StatelessWidget {
-  final double height;
-  final double? width;
-  final double radius;
-  final Widget child;
-
-  const _GlassBox({
-    required this.height,
-    this.width,
-    required this.radius,
-    required this.child,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(radius),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-        child: Container(
-          width: width,
-          height: height,
-          decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.35),
-            borderRadius: BorderRadius.circular(radius),
-            border: Border.all(
-              color: Colors.white.withOpacity(0.5),
-              width: 1.2,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.08),
-                blurRadius: 20,
-                offset: const Offset(0, 4),
-              ),
-            ],
-          ),
-          child: child,
-        ),
-      ),
-    );
-  }
 }
 
 // ─── Following Card ───────────────────────────────────────────────────────────
@@ -322,116 +177,6 @@ class _FollowingCard extends StatelessWidget {
             ],
           ),
         ],
-      ),
-    );
-  }
-}
-
-// ─── Nav Tab ──────────────────────────────────────────────────────────────────
-
-class _NavTab extends StatefulWidget {
-  final IconData icon;
-  final String label;
-  final bool isActive;
-  final VoidCallback onTap;
-
-  const _NavTab({
-    required this.icon,
-    required this.label,
-    required this.isActive,
-    required this.onTap,
-  });
-
-  @override
-  State<_NavTab> createState() => _NavTabState();
-}
-
-class _NavTabState extends State<_NavTab> with SingleTickerProviderStateMixin {
-  late final AnimationController _ctrl = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 320),
-  );
-  late final Animation<double> _scale = Tween(
-    begin: 1.0,
-    end: 1.2,
-  ).animate(CurvedAnimation(parent: _ctrl, curve: Curves.elasticOut));
-  late final Animation<double> _fill = Tween(
-    begin: 0.0,
-    end: 1.0,
-  ).animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeOut));
-
-  @override
-  void initState() {
-    super.initState();
-    if (widget.isActive) _ctrl.value = 1.0;
-  }
-
-  @override
-  void didUpdateWidget(covariant _NavTab old) {
-    super.didUpdateWidget(old);
-    widget.isActive ? _ctrl.forward(from: 0) : _ctrl.reverse();
-  }
-
-  @override
-  void dispose() {
-    _ctrl.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: widget.onTap,
-      behavior: HitTestBehavior.opaque,
-      child: AnimatedBuilder(
-        animation: _ctrl,
-        builder: (_, __) => Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Transform.scale(
-                scale: _scale.value,
-                child: Container(
-                  width: 36,
-                  height: 36,
-                  decoration: BoxDecoration(
-                    color: Color.lerp(
-                      Colors.transparent,
-                      const Color(0xFF8B1A3A),
-                      _fill.value,
-                    ),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    widget.icon,
-                    size: 20,
-                    color: Color.lerp(
-                      const Color(0xFF4A2030),
-                      Colors.white,
-                      _fill.value,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                widget.label,
-                style: TextStyle(
-                  fontSize: 10,
-                  fontWeight: widget.isActive
-                      ? FontWeight.w700
-                      : FontWeight.w400,
-                  color: Color.lerp(
-                    const Color(0xFF4A2030),
-                    const Color(0xFF8B1A3A),
-                    _fill.value,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }
