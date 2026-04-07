@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:artistico_android/utils/responsive_extension.dart';
 
 /// Reusable FAB (Floating Action Button)
 class FloatingAddButton extends StatelessWidget {
@@ -11,8 +12,8 @@ class FloatingAddButton extends StatelessWidget {
     return GestureDetector(
       onTap: onPressed,
       child: Container(
-        width: 64,
-        height: 64,
+        width: context.getWidth(64),
+        height: context.getHeight(64),
         decoration: BoxDecoration(
           color: const Color(0xFF8B1A3A),
           shape: BoxShape.circle,
@@ -24,7 +25,7 @@ class FloatingAddButton extends StatelessWidget {
             ),
           ],
         ),
-        child: const Icon(Icons.add, color: Colors.white, size: 32),
+        child: Icon(Icons.add, color: Colors.white, size: context.getWidth(32)),
       ),
     );
   }
@@ -46,15 +47,20 @@ class ScreenTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+      padding: EdgeInsets.fromLTRB(
+        context.getWidth(20),
+        context.getHeight(12),
+        context.getWidth(20),
+        0,
+      ),
       child: Row(
         children: [
           Text(
             title,
-            style: const TextStyle(
-              fontSize: 34,
+            style: TextStyle(
+              fontSize: context.getFontSize(34),
               fontWeight: FontWeight.w800,
-              color: Color(0xFF1A0A0F),
+              color: const Color(0xFF1A0A0F),
               letterSpacing: -0.5,
             ),
           ),
@@ -63,8 +69,8 @@ class ScreenTitle extends StatelessWidget {
             GestureDetector(
               onTap: onRightIconTap,
               child: Container(
-                width: 42,
-                height: 42,
+                width: context.getWidth(42),
+                height: context.getHeight(42),
                 decoration: BoxDecoration(
                   color: Colors.white.withOpacity(0.7),
                   shape: BoxShape.circle,
@@ -78,7 +84,7 @@ class ScreenTitle extends StatelessWidget {
                 child: Icon(
                   rightIcon,
                   color: const Color(0xFF1A0A0F),
-                  size: 22,
+                  size: context.getWidth(22),
                 ),
               ),
             ),
@@ -98,20 +104,24 @@ class SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
+      padding: EdgeInsets.symmetric(horizontal: context.getWidth(20)),
       child: GestureDetector(
         onTap: onTap,
         child: Row(
           children: [
             Text(
               title,
-              style: const TextStyle(
-                fontSize: 20,
+              style: TextStyle(
+                fontSize: context.getFontSize(20),
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF1A0A0F),
+                color: const Color(0xFF1A0A0F),
               ),
             ),
-            const Icon(Icons.chevron_right, size: 22, color: Color(0xFF1A0A0F)),
+            Icon(
+              Icons.chevron_right,
+              size: context.getWidth(22),
+              color: const Color(0xFF1A0A0F),
+            ),
           ],
         ),
       ),
@@ -136,7 +146,7 @@ class _TabFilterState extends State<TabFilter> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
+      padding: EdgeInsets.symmetric(horizontal: context.getWidth(20)),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -151,7 +161,9 @@ class _TabFilterState extends State<TabFilter> {
           ...List.generate(
             widget.tabs.length,
             (i) => Padding(
-              padding: EdgeInsets.symmetric(horizontal: i == 0 ? 0 : 20),
+              padding: EdgeInsets.symmetric(
+                horizontal: context.getWidth(i == 0 ? 0 : 20),
+              ),
               child: GestureDetector(
                 onTap: () {
                   setState(() => _selectedTab = i);
@@ -159,7 +171,7 @@ class _TabFilterState extends State<TabFilter> {
                 },
                 child: Icon(
                   widget.tabs[i].icon,
-                  size: 28,
+                  size: context.getWidth(28),
                   color: _selectedTab == i
                       ? const Color(0xFF8B1A3A)
                       : const Color(0xFFBBA0AA),
@@ -193,30 +205,30 @@ class CountdownBox extends StatelessWidget {
     return Column(
       children: [
         Container(
-          width: 70,
-          height: 70,
+          width: context.getWidth(70),
+          height: context.getHeight(70),
           decoration: BoxDecoration(
             color: const Color(0xFFDDDDDD),
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(context.getWidth(16)),
           ),
           child: Center(
             child: Text(
               value,
-              style: const TextStyle(
-                fontSize: 32,
+              style: TextStyle(
+                fontSize: context.getFontSize(32),
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF1A0A0F),
+                color: const Color(0xFF1A0A0F),
               ),
             ),
           ),
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: context.getHeight(8)),
         Text(
           label,
-          style: const TextStyle(
-            fontSize: 13,
+          style: TextStyle(
+            fontSize: context.getFontSize(13),
             fontWeight: FontWeight.w600,
-            color: Color(0xFF6B4C55),
+            color: const Color(0xFF6B4C55),
           ),
         ),
       ],

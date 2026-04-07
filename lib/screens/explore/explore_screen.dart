@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:artistico_android/widgets/common_widgets.dart';
+import 'package:artistico_android/utils/responsive_extension.dart';
 
 class ExploreScreen extends StatelessWidget {
   const ExploreScreen({super.key});
@@ -8,77 +9,68 @@ class ExploreScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF9D6DC),
-      body: Stack(
-        children: [
-          SafeArea(
-            bottom: false,
-            child: SingleChildScrollView(
-              physics: const BouncingScrollPhysics(),
-              padding: const EdgeInsets.only(bottom: 120),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const SizedBox(height: 24),
-                  const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 20),
-                    child: Text(
-                      'Explore',
-                      style: TextStyle(
-                        fontSize: 34,
-                        fontWeight: FontWeight.w800,
-                        color: Color(0xFF1A0A0F),
-                        letterSpacing: -0.5,
+      body: SafeArea(
+        bottom: false,
+        child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.only(bottom: 120),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 24),
+              const ScreenTitle(title: 'Explore'),
+              const SizedBox(height: 20),
+              const SectionHeader(title: 'My Followings'),
+              const SizedBox(height: 12),
+              SizedBox(
+                height: context.getHeight(380),
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.only(left: 20),
+                  physics: const BouncingScrollPhysics(),
+                  children: const [
+                    _FollowingCard(
+                      username: 'Artistica',
+                      timeAgo: '5mo ago',
+                      isCrown: true,
+                      color: Color(0xFFE8E8E8),
+                    ),
+                    SizedBox(width: 12),
+                    _FollowingCard(
+                      username: 'NatureLens',
+                      timeAgo: '2mo ago',
+                      isCrown: false,
+                      color: Color(0xFFDDE8E0),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 20),
+              const SectionHeader(title: 'Still Life'),
+              const SizedBox(height: 12),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: _blankCard(
+                        context.getHeight(220),
+                        const Color(0xFFCFE8D8),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 20),
-                  SectionHeader(title: 'My Followings'),
-                  const SizedBox(height: 12),
-                  SizedBox(
-                    height: 380,
-                    child: ListView(
-                      scrollDirection: Axis.horizontal,
-                      padding: const EdgeInsets.only(left: 20),
-                      physics: const BouncingScrollPhysics(),
-                      children: [
-                        _FollowingCard(
-                          username: 'Artistica',
-                          timeAgo: '5mo ago',
-                          isCrown: true,
-                          color: const Color(0xFFE8E8E8),
-                        ),
-                        const SizedBox(width: 12),
-                        _FollowingCard(
-                          username: 'NatureLens',
-                          timeAgo: '2mo ago',
-                          isCrown: false,
-                          color: const Color(0xFFDDE8E0),
-                        ),
-                      ],
+                    SizedBox(width: context.getWidth(10)),
+                    Expanded(
+                      child: _blankCard(
+                        context.getHeight(220),
+                        const Color(0xFFCFD8DC),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 20),
-                  SectionHeader(title: 'Still Life'),
-                  const SizedBox(height: 12),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: _blankCard(220, const Color(0xFFCFE8D8)),
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: _blankCard(220, const Color(0xFFCFD8DC)),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
@@ -92,11 +84,13 @@ class ExploreScreen extends StatelessWidget {
 // ─── Following Card ───────────────────────────────────────────────────────────
 
 class _FollowingCard extends StatelessWidget {
-  final String username, timeAgo;
+  final String username;
+  final String timeAgo;
   final bool isCrown;
   final Color color;
 
   const _FollowingCard({
+    super.key,
     required this.username,
     required this.timeAgo,
     required this.isCrown,

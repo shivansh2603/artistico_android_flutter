@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:artistico_android/widgets/common_widgets.dart';
+import 'package:artistico_android/utils/responsive_extension.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -11,8 +12,10 @@ class ProfileScreen extends StatelessWidget {
 
       // ✅ MAIN BODY
       body: SafeArea(
+        bottom: false,
         child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.only(bottom: 120),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -23,8 +26,8 @@ class ProfileScreen extends StatelessWidget {
               // 🔵 Profile Image
               Center(
                 child: Container(
-                  width: 130,
-                  height: 130,
+                  width: context.getWidth(130),
+                  height: context.getHeight(130),
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: const Color(0xFFD0D0D0),
@@ -47,12 +50,12 @@ class ProfileScreen extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Text(
+                    Text(
                       'Prateek Rai',
                       style: TextStyle(
-                        fontSize: 22,
+                        fontSize: context.getFontSize(22),
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF8B1A3A),
+                        color: const Color(0xFF8B1A3A),
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -69,19 +72,19 @@ class ProfileScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Row(
-                        children: const [
+                        children: [
                           Icon(
                             Icons.arrow_outward,
-                            size: 14,
-                            color: Color(0xFF8B1A3A),
+                            size: context.getWidth(14),
+                            color: const Color(0xFF8B1A3A),
                           ),
                           SizedBox(width: 4),
                           Text(
                             'Dev',
                             style: TextStyle(
-                              fontSize: 13,
+                              fontSize: context.getFontSize(13),
                               fontWeight: FontWeight.w600,
-                              color: Color(0xFF8B1A3A),
+                              color: const Color(0xFF8B1A3A),
                             ),
                           ),
                         ],
@@ -115,21 +118,23 @@ class ProfileScreen extends StatelessWidget {
 
               // 🧾 Bio
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
+                padding: EdgeInsets.symmetric(horizontal: context.getWidth(20)),
                 child: Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.symmetric(vertical: 18),
+                  padding: EdgeInsets.symmetric(
+                    vertical: context.getHeight(18),
+                  ),
                   decoration: BoxDecoration(
                     color: Colors.white.withOpacity(0.55),
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(context.getWidth(16)),
                   ),
-                  child: const Center(
+                  child: Center(
                     child: Text(
                       'Head of R&D.',
                       style: TextStyle(
-                        fontSize: 16,
+                        fontSize: context.getFontSize(16),
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF8B1A3A),
+                        color: const Color(0xFF8B1A3A),
                       ),
                     ),
                   ),
@@ -176,7 +181,7 @@ class ProfileScreen extends StatelessWidget {
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       floatingActionButton: Padding(
-        padding: const EdgeInsets.only(bottom: 60), // 🔥 adjust this
+        padding: const EdgeInsets.only(bottom: 60),
         child: FloatingAddButton(onPressed: () {}),
       ),
     );
